@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+        <div class="main-content"> 
+            <h2 class="center-text">Registro de nuevas Prioridades</h2>
+ 
+            <form th:action="@{/prioridad/agregado}" th:object="${prioridades}" method="post">
+                <input type="hidden" th:field="*{idPrioridad}"/>
+                <label>Ingrese la nueva prioridad</label>
+                <input type="text" th:field="*{prioridad}" required>
+                <br>
+                <button type="submit" onclick="return confirm('¿Desea Guardar la Prioridad?')">Guardar</button>
+            </form>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalle OT Cerrada</title>
+    <link rel="stylesheet" href="/css/menu.css"/>
+    <link rel="stylesheet" href="/css/detalleOTCerrada.css"/> 
+</head>
+<body>
+    
+    <div th:replace="fragments/sidebar :: sidebar"></div>
+
+    <div class="main-content container"> 
+    
+        <h2 class="titulo">Detalle de Orden Cerrada</h2>
+
+        <div class="card">
+            <p><strong>ID OT:</strong> <span th:text="${ot.idOt}"></span></p>
+            <p><strong>Cliente:</strong> <span th:text="${ot.equipo.persona.nombre} +' '+${ot.equipo.persona.apellido}"></span></p>
+            <p><strong>Estado:</strong> <span th:text="${ot.estadosServicio.estadosDescri}"></span></p>
+            <p><strong>Fecha de entrega:</strong> <span th:text="${ot.fechaEntrega}"></span></p>
+            <p><strong>Prioridad:</strong> <span th:text="${ot.prioridad.prioridad}"></span></p>
+            <p><strong>Total:</strong> <span th:text="${ot.precioTotal}"></span></p>
+        </div>
+
+        <h3>Servicios</h3>
+        <table class="tabla">
+            <tr th:each="detalle : ${detalles}">
+                <td th:text="${detalle.servicios.nombreServ}"></td>
+                <td th:text="${detalle.precio}"></td>
+            </tr>
+        </table>
+
+        <h3>Insumos</h3>
+        <table class="tabla">
+            <tr th:each="insumo : ${insumos}">
+                <td th:text="${insumo.insumo.nombre}"></td>
+                <td th:text="${insumo.cantidad}"></td>
+                <td th:text="${insumo.precio}"></td>
+            </tr>
+        </table>
+
+        <h3>Observaciones</h3>
+        <ul class="observaciones">
+            <li th:each="obs : ${observaciones}">
+                <span class="fecha" th:text="${#temporals.format(obs.fecha, 'dd/MM/yyyy HH:mm')}"></span> -
+                <span class="usuario" th:text="${obs.usuario.usuario}"></span>: 
+                <span class="texto" th:text="${obs.comentario}"></span>
+            </li>
+        </ul>
+        <a th:href="@{/ot/pdf/{id}(id=${ot.idOt})}" class="boton-volver">Descargar PDF</a>
+        <a class="boton-volver" th:href="@{/listarOTCerradas}">Volver al listado</a>
+    </div>
+</body>
+</html>

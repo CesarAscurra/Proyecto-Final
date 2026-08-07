@@ -1,0 +1,209 @@
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 20px;
+    color: #333;
+}
+
+form {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: inline-block;
+    color: #444;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: #fff;
+    transition: border-color 0.2s ease-in-out;
+}
+
+input:focus,
+select:focus {
+    border-color: #0d6efd;
+    outline: none;
+}
+
+.table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+    font-size: 14px;
+    table-layout: fixed;
+}
+
+.table th,
+.table td {
+    padding: 10px;
+    border: 1px solid #dee2e6;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table thead {
+    background-color: #e9ecef;
+    font-weight: 600;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 14px;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    color: #fff;
+}
+.btn-primary:hover {
+    background-color: #0b5ed7;
+}
+
+.btn-success {
+    background-color: #198754;
+    color: #fff;
+}
+.btn-success:hover {
+    background-color: #157347;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+}
+.btn-danger:hover {
+    background-color: #bb2d3b;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.col-sm-2 {
+    flex: 0 0 20%;
+    max-width: 20%;
+}
+
+.col-sm-4 {
+    flex: 0 0 40%;
+    max-width: 40%;
+}
+
+.mt-3 {
+    margin-top: 1rem;
+}
+.mt-4 {
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+}
+.mb-3 {
+    margin-bottom: 1rem;
+}
+
+input,
+select {
+    display: block;
+    margin: 0 auto;
+}
+
+.table th:nth-child(1),
+.table td:nth-child(1) {
+    width: 35%;
+}
+
+.table th:nth-child(2),
+.table td:nth-child(2) {
+    width: 15%;
+}
+
+.table th:nth-child(3),
+.table td:nth-child(3) {
+    width: 25%;
+}
+
+.table th:nth-child(4),
+.table td:nth-child(4) {
+    width: 25%;
+}
+
+.table input,
+.table select {
+    width: 95%;
+    margin: 0 auto;
+    display: block;
+}
+
+.container {
+    max-width: 100%;
+    width: 100%;
+}
+
+.main-content {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.table-insumos {
+    min-width: 1000px;
+}
+
+.table-insumos th:nth-child(1),
+.table-insumos td:nth-child(1) {
+    width: 35%;
+}
+
+.table-insumos th:nth-child(2),
+.table-insumos td:nth-child(2) {
+    width: 15%;
+}
+
+.table-insumos th:nth-child(3),
+.table-insumos td:nth-child(3) {
+    width: 20%;
+}
+
+.table-insumos th:nth-child(4),
+.table-insumos td:nth-child(4) {
+    width: 20%;
+}
+
+.table-insumos th:nth-child(5),
+.table-insumos td:nth-child(5) {
+    width: 10%;
+}
+
+.table-insumos input,
+.table-insumos select {
+    width: 95%;
+    margin: 0 auto;
+    display: block;
+}
+    

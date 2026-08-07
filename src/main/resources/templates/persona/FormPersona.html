@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Sistema de Reparacion y Mantenimiento</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <div class="main-content"> 
+
+            <h1 class="center-text">Agregar nueva persona</h2>
+                <form th:action="@{/agregado}" th:object="${persona}" method = "post">
+
+                    <input type="hidden" th:field="*{idPersona}" />
+
+                    <label>Nombre:</label>
+                    <input type="text" id="nombre" th:field="*{nombre}" required>
+                    <br>
+                    <label>Apellido:</label>
+                    <input type="text" id="apellido" th:field="*{apellido}" required>
+                    <br>
+                    <label>Documento:</label>
+                    <input type="text" id="documento" th:field="*{documento}" required>
+                    <br>
+                    <label>Fecha de nacimiento</label>
+                    <input type="date" id="nacimiento" th:field="*{fechaNacimiento}" required>
+                    <br>
+                    <label>Email:</label>
+                    <input type="email" id="mail" th:field="*{email}" required>
+                    <br>
+                    <label>Telefono</label>
+                    <input type="text" id="tel" th:field="*{telefono}" required>
+                    <br>
+                    <label>Direccion:</label>
+                    <input type="text" id="dire" th:field="*{direccion}" required>
+                    <br>
+                    <label>Ciudad</label>
+                    <select th:field="*{ciudad}">
+                        <option value="">-- Seleccione --</option>
+                        <option th:each="c : ${ciudad}"
+                                th:value="${c.idCiudad}"
+                                th:text="${c.nombreCiudad}">
+                        </option>
+                    </select>
+                    <br>
+                    <label>Barrio:</label>
+                    <select th:field="*{barrio}">
+                        <option value="">-- Seleccione --</option>
+                        <option th:each="b : ${barrio}"
+                                th:value="${b.idBarrio}"
+                                th:text="${b.nombreBarrio}">
+                        </option>
+                    </select>
+                    <br>
+                    <label>Sexo:</label>
+                    <select th:field="*{sexualidad}">
+                        <option value="">-- Seleccione --</option>
+                        <option th:each="s : ${sexualidad}"
+                                th:value="${s.idSexo}"
+                                th:text="${s.sexo}">
+                        </option>
+                    </select>
+                    <br>
+                    <button type="submit">Agregar</button>
+                </form>
+           
+        </div>
+    </body>
+</html>

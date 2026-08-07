@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Ciudades</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+    
+     <div th:replace="fragments/sidebar :: sidebar"></div>
+     
+     <div class="main-content"> 
+    
+    <h2>Listado de Estados</h2>
+    
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Estados</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="e : ${estadosServicio}">
+                <td th:text="${e.idEstados}"></td>
+                <td th:text="${e.estadosDescri}"></td>
+                <td>
+                    <a th:href="@{/{id}/editarEstado(id=${e.idEstados})}">
+                        Editar Estado
+                    </a>
+                    <a th:href="@{/{id}/eliminarEstado(id=${e.idEstados})}" onclick="return confirm('¿Estás seguro de eliminar este Estado?')">
+                        Eliminar Estado
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+     </div>
+</body>
+</html>

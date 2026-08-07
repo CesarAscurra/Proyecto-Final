@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Usuarios</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+    
+     <div th:replace="fragments/sidebar :: sidebar"></div>
+     
+     <div class="main-content"> 
+    
+    <h2>Listado de Usuarios</h2>
+    
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Estado</th>
+                <th>Cargo</th>
+                <th>Accion</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="m : ${user}">
+                <td th:text="${m.idUsuario}"></td>
+                <td th:text="${m.usuario}"></td>
+                <td th:text="${m.Estado}"></td>
+                <td th:text="${m.cargo.descriCargo}"></td>
+                <td>
+                    <a th:href="@{/{id}/editarUsuario(id=${m.idUsuario})}">
+                        Editar Usuario
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+     </div>
+</body>
+</html>

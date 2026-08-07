@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Usuarios</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+    
+     <div th:replace="fragments/sidebar :: sidebar"></div>
+     
+     <div class="main-content"> 
+    
+    <h2>Listado de Proveedores</h2>
+    
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Proveedor</th>
+                <th>Estado</th>
+                <th>Accion</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="m : ${proveedor}">
+                <td th:text="${m.idProveedor}"></td>
+                <td th:text="${m.persona.nombre +' '+ m.persona.apellido}"></td>
+                <td th:text="${m.estado}"></td>
+                <td>
+                    <a th:href="@{/{id}/editarProveedor(id=${m.idProveedor})}">
+                        Editar Proveedor
+                    </a>
+                    <a th:href="@{/{id}/eliminarProveedor(id=${m.idProveedor})}" onclick="return confirm('¿Estás seguro de eliminar este Proveedor?')">
+                        Eliminar Proveedor
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+     </div>
+</body>
+</html>
+

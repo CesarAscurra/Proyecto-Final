@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Listado de OTs - Técnico</title>
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <div class="main-content"> 
+
+
+            <h2>Órdenes de Trabajo - Técnico</h2>
+
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>ID OT</th>
+                        <th>Cliente</th>
+                        <th>Fecha Registro</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="ot : ${ots}">
+                        <td th:text="${ot.idOt}"></td>
+                        <td th:text="${ot.user.usuario}"></td>
+                        <td th:text="${ot.fechaRegistro}"></td>
+                        <td th:text="${ot.estadosServicio.estadosDescri}"></td>
+                        <td>
+                            <!-- Botón editar lleva al formulario técnico -->
+                            <a th:href="@{/ot/editar/{id}(id=${ot.idOt})}">Editar</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

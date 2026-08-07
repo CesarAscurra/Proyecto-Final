@@ -1,0 +1,16 @@
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div>Agregar nueva sexualidad</div>
+        
+        <form th:action="@{/agregadoSex}" th:object="${sexualidad}" method="post">
+            <Label>Ingrese</label>
+            <input type="text" id="sexualidad" th:field="*{sexo}">
+            <button type="submit">Guardar</button>
+        </form>
+    </body>
+</html>

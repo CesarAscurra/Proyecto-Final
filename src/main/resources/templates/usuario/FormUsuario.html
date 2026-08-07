@@ -1,0 +1,62 @@
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <div class="main-content">
+
+    <div th:if="${errorClave}" class="error-msg">
+        <p th:text="${errorClave}"></p>
+    </div>
+
+    <form th:action="@{/agregadoUsuario}" th:object="${usuario}" method="post">
+
+        <div class="form-group">
+            <label>Persona:</label> 
+            <select th:field="*{persona}">
+                <option value="">-- Seleccione --</option>
+                <option th:each="p : ${persona}"
+                        th:value="${p.idPersona}"
+                        th:text="${p.nombre} + ' ' + ${p.apellido} + ' ' + ${p.documento}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Usuario:</label>
+            <input type="text" th:field="*{usuario}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Cargo:</label>
+            <select th:field="*{cargo}">
+                <option value="">-- Seleccione --</option>
+                <option th:each="c : ${cargo}"
+                        th:value="${c.idCargo}"
+                        th:text="${c.descriCargo}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Contraseña:</label>
+            <input type="password" th:field="*{clave}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Confirmar contraseña:</label>
+            <input type="password" th:field="*{cclave}" required>
+        </div>
+
+        <button type="submit">Crear Usuario</button>
+    </form>
+</div>
+
+    </body>
+</html>

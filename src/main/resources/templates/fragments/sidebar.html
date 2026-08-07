@@ -1,0 +1,47 @@
+
+<div class="sidebar" th:fragment="sidebar">
+    <a th:href="@{/inicio}"><h2>Menú principal</h2></a>
+
+    <!-- Gestión de Personas -->
+    <div th:if="${mostrarGestionPersonas}">
+        <h3>Gestión de Personas</h3>
+        <div th:if="${puedeRegistrarPersona}">
+            <a th:href="@{/agregarPersona}">Registrar Persona</a>
+        </div>
+        <div th:if="${puedeCrearUsuario}">
+            <a th:href="@{/listaPers}">Listado de Personas</a>
+            <a th:href="@{/crearUsuario}">Crear Usuario</a>
+            <a th:href="@{/listadoCargos}">Asignar Permisos</a>
+        </div>
+    </div>
+
+    <!-- Gestión de Equipos -->
+    <div th:if="${mostrarGestionEquipos}">
+        <h3>Gestión de Equipos</h3>
+        <div th:if="${puedeRegistrarEquipo}">
+            <a th:href="@{/persona/buscar}">Registrar Equipo</a>
+        </div>
+        <div th:if="${puedeListarEquipo}">
+            <a th:href="@{/listarEquipo}">Listar Equipos</a>
+        </div>
+    </div>
+
+    <!-- Gestión de Ordenes -->
+    <div th:if="${mostrarGestionOT}">
+        <h3>Gestión de Ordenes</h3>
+        <div th:if="${puedeCrearOT}">
+            <a th:href="@{/ot/nueva}">Nueva Orden de Trabajo</a>
+        </div>
+        <div th:if="${puedeVerOT}">
+            <a th:href="@{/listarOT}">Ver OT</a>
+        </div>
+        <div th:if="${puedeEditarOT}">
+            <a th:href="@{#}">Editar OT</a>
+        </div>
+        <div th:if="${puedeCerrarOT}">
+            <a th:href="@{#}">Cerrar OT</a>
+        </div>
+    </div>
+
+    <a th:href="@{/logout}" class="logout">Cerrar Sesión</a>
+</div>

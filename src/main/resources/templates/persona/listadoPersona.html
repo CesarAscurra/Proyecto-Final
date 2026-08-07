@@ -1,0 +1,47 @@
+<html>
+    <head xmlns:th="http://www.thymeleaf.org">
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <div class="main-content">
+
+            <h1>Personas Registradas</h1>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Documento</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Telefono</th>
+                        <th>Email</th>
+                        <th>Ciudad</th>
+                        <th>Editar / Eliminar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="perso : ${persona}">
+                        <td th:text="${perso.idPersona}"></td>
+                        <td th:text="${perso.documento}"></td>
+                        <td th:text="${perso.nombre}"></td>
+                        <td th:text="${perso.apellido}"></td>
+                        <td th:text="${perso.telefono}"></td>
+                        <td th:text="${perso.email}"></td>
+                        <td th:text="${perso.ciudad.nombreCiudad}"></td>
+                        <td>
+                            <a th:href="@{'/editar/' + ${perso.idPersona}}">Editar</a>
+                            <a th:href="@{/{id}/eliminarPersona(id=${perso.idPersona})}" onclick="return confirm('¿Estás seguro de eliminar a esta persona?')">Eliminar</a>
+                        </td>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

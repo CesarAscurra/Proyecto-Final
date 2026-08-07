@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+        <div class="main-content">
+            <h2 class="center-text">Agregar Insumos</h2>
+            <form th:action="@{/insumo/agregado}" th:object="${insumos}" method="post">
+                <input type="hidden" th:field="*{idInsumo}">
+                <label>Insumo:</label>
+                <input type="text" th:field="*{nombre}" required>
+                <br>
+                <label>Descripcion:</label>
+                <input type="text" th:field="*{descripcion}" required>
+                <br>
+                <label>Cantidad</label>
+                <input type="number" th:field="*{stock}" required>
+                <br>
+                <label>Precio Unitario</label>
+                <input type="number" th:field="*{precioUnitario}" required>
+                <br>
+                <label>Proveedores</label>
+                <select th:field="*{proveedor}">
+                    <option value="">-- Seleccione --</option>
+                    <option th:each="c : ${proveedores}"
+                            th:value="${c.idProveedor}"
+                            th:text="${c.persona.nombre +' ' +c.persona.apellido}">
+                    </option>
+                </select>
+                <br>
+                <button type="submit">Guardar</button>
+            </form>
+        </div>
+    </body>
+</html>

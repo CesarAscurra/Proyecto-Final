@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+        <div class="main-content"> 
+            <h2 class="center-text">Registro de nuevas Marcas</h2>
+ 
+            <form th:action="@{/serv/agregado}" th:object="${servicio}" method="post">
+                <input type="hidden" th:field="*{idServicio}"/>
+                <label>Nombre del Servicio</label>
+                <input type="text" th:field="*{nombreServ}" required>
+                <label>Descripcion</label>
+                <input type="text" th:field="*{descripcion}" required>
+                <label>Observacion</label>
+                <input type="text" th:field="*{observacion}" required>
+                <label>Duracion estimada en minutos</label>
+                <input type="text" th:field="*{duracionEstimada}" required>
+                <label>Precio</label>
+                <input type="number" th:field="*{precio}" required>
+                <br>
+                <label>Categorias</label>
+                  <select name = "categoriaServicio">
+                        <option value="">-- Seleccione --</option>
+                        <option th:each="c : ${categoriaServicio}"
+                                th:value="${c.idCateServ}"
+                                th:text="${c.descripcion}">
+                        </option>
+                    </select>
+                <br>
+                <button type="submit" onclick="return confirm('¿Desea Guardar el Servicio?')">Guardar</button>
+            </form>
+        </div>
+    </body>
+</html>

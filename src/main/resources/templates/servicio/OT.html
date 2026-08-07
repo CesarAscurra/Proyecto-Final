@@ -1,0 +1,70 @@
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        
+         <div th:replace="fragments/sidebar :: sidebar"></div>
+        
+         <div class="main-content"> 
+        <form th:action ="@{/OtAgregada}" th:object="${ot}" method="post">
+            <input type="hidden" th:field="*{equipo.idEquipo}">
+            <label>Cliente:</label>
+            <input type="text" th:value="*{equipo.persona.nombre} +' '+ *{equipo.persona.apellido}" disabled>
+            <br>
+            <label>Documento:</label>
+            <input type="text" th:value="*{equipo.persona.documento}" disabled>
+            <br>
+            <label>Equipo:</label>
+            <input type="text" th:value="*{equipo.catEquipo.descrip} + ' - ' + *{equipo.marcas.descriMarcas}" disabled>
+            <br>
+            <label>Técnico asignado:</label>
+            <select th:field="*{user}">
+                <option value="">--Seleccione--</option>
+                <option th:each="u : ${user}"
+                        th:value="${u.idUsuario}"
+                        th:text="${u.usuario}"></option>
+            </select>
+            <br>
+            <label>Categoria</label>
+            <select th:field="*{categoriaServicio}">
+                <option value="">--Seleccione--</option>
+                <option th:each="ca : ${categoriaServicio}"
+                        th:value="${ca.idCateServ}"
+                        th:text="${ca.descripcion}"></option>
+            </select>
+            <br>
+            <label>Servicio</label>
+            <select th:field="*{servicios}">
+                <option value="">--Seleccione--</option>
+                <option th:each="s : ${servicios}"
+                        th:value="${s.idServicio}"
+                        th:text="${s.nombreServ}">
+                </option>
+            </select>
+            <br>
+            <label>Prioridad</label>
+            <select th:field="*{prioridad}">
+                <option value="">--Seleccione--</option>
+                <option th:each="p : ${prioridad}"
+                        th:value="${p.idPrioridad}"
+                        th:text="${p.prioridad}"></option>
+            </select>
+            <br>
+            <label>Estado</label>
+            <select th:field="*{estadosServicio}">
+                <option value="">--Seleccione--</option>
+                <option th:each="e : ${estadosServicio}"
+                        th:value="${e.idEstados}"
+                        th:text="${e.estadosDescri}"></option>
+            </select>
+            <br>
+            <button type="submit">Enviar</button>
+            <label>
+                
+        </form>
+         </div>
+    </body>
+</html>

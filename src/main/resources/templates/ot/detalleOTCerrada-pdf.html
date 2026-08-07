@@ -1,0 +1,56 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalle OT Cerrada</title>
+    <style type="text/css">
+        body { font-family: Arial, sans-serif; }
+        .titulo { font-size: 18px; font-weight: bold; }
+        .tabla { width: 100%; border-collapse: collapse; }
+        .tabla td { border: 1px solid #000; padding: 4px; }
+        .card { margin-bottom: 20px; }
+        .observaciones { list-style-type: none; padding: 0; }
+        .observaciones li { margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <div class="main-content container"> 
+        <h2 class="titulo">Detalle de Orden Cerrada</h2>
+
+        <div class="card">
+            <p><strong>ID OT:</strong> <span th:text="${ot.idOt}"></span></p>
+            <p><strong>Cliente:</strong> <span th:text="${ot.equipo.persona.nombre + ' ' + ot.equipo.persona.apellido}"></span></p>
+            <p><strong>Estado:</strong> <span th:text="${ot.estadosServicio.estadosDescri}"></span></p>
+            <p><strong>Fecha de entrega:</strong> <span th:text="${ot.fechaEntrega}"></span></p>
+            <p><strong>Prioridad:</strong> <span th:text="${ot.prioridad.prioridad}"></span></p>
+            <p><strong>Total:</strong> <span th:text="${ot.precioTotal}"></span></p>
+        </div>
+
+        <h3>Servicios</h3>
+        <table class="tabla">
+            <tr th:each="detalle : ${detalles}">
+                <td th:text="${detalle.servicios.nombreServ}"></td>
+                <td th:text="${detalle.precio}"></td>
+            </tr>
+        </table>
+
+        <h3>Insumos</h3>
+        <table class="tabla">
+            <tr th:each="insumo : ${insumos}">
+                <td th:text="${insumo.insumo.nombre}"></td>
+                <td th:text="${insumo.cantidad}"></td>
+                <td th:text="${insumo.precio}"></td>
+            </tr>
+        </table>
+
+        <h3>Observaciones</h3>
+        <ul class="observaciones">
+            <li th:each="obs : ${observaciones}">
+                <span class="fecha" th:text="${#temporals.format(obs.fecha, 'dd/MM/yyyy HH:mm')}"></span> -
+                <span class="usuario" th:text="${obs.usuario.usuario}"></span>: 
+                <span class="texto" th:text="${obs.comentario}"></span>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Asignar Permisos</title>
+            <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <div class="main-content"> 
+            
+            <h1>Listado de Cargos</h1>
+
+            <h2 th:text="'Asignar permisos al cargo: ' + ${cargo.descriCargo}"></h2>
+
+            <form th:action="@{/{id}/permisoAgregado(id=${cargo.idCargo})}" method="post">
+                <div th:each="permiso : ${todosPermisos}">
+                    <label>
+                        <input type="checkbox" name="permisosSeleccionados"
+                               th:value="${permiso.idPermiso}"
+                               th:checked="${cargo.permisos.contains(permiso)}"/>
+                        <span th:text="${permiso.descripcion}"></span>
+                    </label>
+                    <br>
+                </div>
+                <button type="submit">Guardar</button>
+            </form>
+        </div>
+
+    </body>
+</html>

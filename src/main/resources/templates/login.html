@@ -1,0 +1,26 @@
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/login.css}">
+    </head>
+    <body>
+        <div class="login-container">
+            <div th:if="${errorClave}" class="error-msg">
+                <p th:text="${errorClave}"></p>
+            </div>
+            <form th:action="@{/iniciado}" th:object="${usuario}" method="post">
+                <input type="hidden" th:field="*{idUsuario}" />
+
+                <label for="usu">Usuario:</label>
+                <input type="text" id="usu" th:field="*{usuario}" required />
+                <br>
+                <label for="clave">Ingresar Contraseña</label>
+                <input type="password" id="clave" th:field="*{clave}" required />
+                <br>
+                <input type="submit" value="Ingresar">
+            </form>
+        </div>
+    </body>
+</html>

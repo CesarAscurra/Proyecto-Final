@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Ciudades</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+    
+     <div th:replace="fragments/sidebar :: sidebar"></div>
+     
+     <div class="main-content"> 
+    
+    <h2>Listado de Servicios</h2>
+    
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Servicio</th>
+                <th>Descripcion</th>
+                <th>Observacion</th>
+                <th>Duracion estimada en minutos</th>
+                <th>Precio</th>
+                <th>Categoria</th>
+                <th>Accion</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="m : ${servicio}">
+                <td th:text="${m.idServicio}"></td>
+                <td th:text="${m.nombreServ}"></td>
+                <td th:text="${m.descripcion}"></td>
+                <td th:text="${m.observacion}"></td>
+                <td th:text="${m.duracionEstimada}"></td>
+                <td th:text="${m.precio}"></td>
+                <td th:text="${m.categoriaServicio.descripcion}"></td>
+                <td>
+                    <a th:href="@{/{id}/editarServicio(id=${m.idServicio})}">
+                        Editar Servicio
+                    </a>
+                    <a th:href="@{/{id}/eliminarServicio(id=${m.idServicio})}" onclick="return confirm('¿Estás seguro de eliminar este Servicio?')">
+                        Eliminar Servicio
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+     </div>
+</body>
+</html>

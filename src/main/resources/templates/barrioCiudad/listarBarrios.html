@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Cargos</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+    
+     <div th:replace="fragments/sidebar :: sidebar"></div>
+     
+     <div class="main-content"> 
+    
+    <h2>Listado de Barrios</h2>
+    
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Barrio</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="ba : ${barrios}">
+                <td th:text="${ba.idBarrio}"></td>
+                <td th:text="${ba.nombreBarrio}"></td>
+                <td>
+                    <a th:href="@{/{id}/editarBarrio(id=${ba.idBarrio})}">
+                        Editar Barrio
+                    </a>
+                    <a th:href="@{/{id}/eliminarBarrio(id=${ba.idBarrio})}" onclick="return confirm('¿Estás seguro de eliminar este Barrio?')">
+                        Eliminar Barrio
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+     </div>
+</body>
+</html>

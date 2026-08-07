@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Órdenes Cerradas</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+    <div th:replace="fragments/sidebar :: sidebar"></div>
+
+<div class="main-content"> 
+    
+    <h2>Órdenes de Trabajo Cerradas</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID OT</th>
+                <th>Cliente</th>
+                <th>Estado</th>
+                <th>Fecha Entrega</th>
+                <th>Ver detalles</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="ot : ${ots}">
+                <td th:text="${ot.idOt}"></td>
+                <td th:text="${ot.equipo.persona.nombre} +' ' +${ot.equipo.persona.apellido}"></td>
+                <td th:text="${ot.estadosServicio.estadosDescri}"></td>
+                <td th:text="${ot.fechaEntrega}"></td>
+                <td>
+                    <a th:href="@{/ot/detalleCerrada/{id}(id=${ot.idOt})}">Ver detalle</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

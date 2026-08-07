@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Menú Principal</title>
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2 >Menú principal</h2>
+
+            <!-- Gestión de Personas -->
+            <div th:if="${mostrarGestionPersonas}">
+                <details class="detailPrincipal">
+                    <summary>Gestión de Personas</summary>
+                    <div th:if="${puedeRegistrarPersona}">
+                        <a th:href="@{/agregarPersona}">Registrar Persona</a>
+                    </div>
+                    <div th:if="${puedeCrearUsuario}">
+                        <a th:href="@{/listaPers}">Listado de Personas</a>
+                        <a th:href="@{/crearUsuario}">Crear Usuario</a>
+                        <a th:href="@{/listarUsuario}">Listar Usuarios</a>
+                        <a th:href="@{/crearProveedor}">Crear Proveedor</a>
+                        <a th:href="@{/listarProveedor}">Listar Proveedor</a>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Gestión de Equipos -->
+            <div th:if="${mostrarGestionEquipos}">
+                <details class="detailPrincipal">
+                    <summary>Gestión de Equipos</summary>
+                    <div th:if="${puedeRegistrarEquipo}">
+                        <a th:href="@{/persona/buscar}">Registro de equipos a Reparar</a>
+                    </div>
+                    <div th:if="${puedeListarEquipo}">
+                        <a th:href="@{/listarEquipo}">Listar Equipos</a>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Gestión de Ordenes -->
+            <div th:if="${mostrarGestionOT}">
+                <details class="detailPrincipal">
+                    <summary>Gestión de Ordenes</summary>
+                    <div th:if="${puedeCrearOT}">
+                        <a th:href="@{/listarEquipo}">Generación de orden de servicio</a>
+                    </div>
+                    <div th:if="${puedeVerOT}">
+                        <a th:href="@{/listarOTGenerales}">Ver listado de Ordenes</a>
+                    </div>
+                    <div th:if="${puedeCrearUsuario}">
+                        <a th:href="@{/listarOT}">Gestionar mis Ordenes</a>
+                    </div>
+
+                    <!-- Nuevo: Listado Técnico -->
+                    <div th:if="${puedeVerOTTecnico}">
+                        <a th:href="@{/listarOTTecnico}">Diagnóstico técnico</a>
+                    </div>
+
+                    <!-- Nuevo: Listado Cajero -->
+                    <div th:if="${puedeVerOTCajero}">
+                        <a th:href="@{/listarOTCajero}">Listado de Presupuestadas / Listas para entrega</a>
+                    </div>
+
+                    <div>
+                        <a th:href="@{listarOTCerradas}">Ver Ordenes Cerradas</a>
+                    </div>
+                </details>
+            </div>
+
+            <div th:if="${puedeCrearUsuario}">
+                <details class="detailPrincipal">
+                    <summary>Gestión de Permisos</summary>
+                    <div th:if="${puedeCrearUsuario}">
+                        <a th:href="@{/listadoCargos}">Gestionar Permisos por cargos</a>
+                        <a th:href="@{/listadoPermisos}">Listar Permisos</a>
+                        <a th:href="@{/agregarPermiso}">Crear Permisos</a>
+                    </div>
+                </details>
+            </div>
+
+            <div th:if="${puedeCrearUsuario}">
+                <details class="detailPrincipal">
+                    <summary>Mantenimiento</summary>
+                    <details class="detailHijo">
+                        <summary>Gestion de Barrios</summary>
+                        <div th:if="${puedeCrearUsuario}">
+                            <a th:href="@{/nuevoBarrio}">Agregar nuevo barrio</a>
+                            <a th:href="@{/listadoBarrios}">Listado de barrios</a>
+                        </div>
+                    </details>
+                    <details class="detailHijo">
+                        <summary>Gestion de Ciudades</summary>
+                        <div th:if="${puedeCrearUsuario}">
+                            <a th:href="@{/nuevaCiudad}">Agregar nueva Ciudad</a>
+                            <a th:href="@{/listadoCiudades}">Listado de Ciudades</a>
+                        </div>
+                    </details>
+
+                    <details class="detailHijo">
+                        <summary>Gestion de Insumos</summary>
+                        <div th:if="${puedeCrearUsuario}">
+                            <a th:href="@{/nuevoInsumo}">Agregar Insumos</a>
+                            <a th:href="@{/listadoInsumos}">Listado de Insumos</a>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>Gestion de Marcas</summary>
+                        <div th:if="${puedeCrearUsuario}">
+                            <a th:href="@{/nuevaMarca}">Agregar Marca</a>
+                            <a th:href="@{/listadoMarcas}">Listado de Marcas</a>
+                        </div>
+                    </details>
+                    <details class="detailHijo">
+                        <summary>Gestion de Prioridades</summary>
+                        <div th:if="${puedeCrearUsuario}">
+                            <a th:href="@{/nuevaPrioridad}">Agregar Prioridad</a>
+                            <a th:href="@{/listadoPrioridad}">Listado de Prioridades</a>
+                        </div>
+                    </details>
+                    <details class="detailHijo">
+                        <summary>Gestion de Categorias de Equipo</summary>
+                        <div th:if="${puedeCrearUsuario}">
+                            <a th:href="@{/nuevaCategoriaEquipo}">Agregar Categoria</a>
+                            <a th:href="@{/listadoCategoriaEquipo}">Listado de Categorias</a>
+                        </div>
+                    </details>
+                    <details class="detailHijo">
+                        <summary>Gestion de Estados de Servicio</summary>
+                        <div th:if="${puedeCrearUsuario}">
+                            <a th:href="@{/nuevoEstadoServicio}">Agregar Estado de Servicio</a>
+                            <a th:href="@{/listadoEstadoServicio}">Listado de Estados</a>
+                        </div>
+                    </details>
+                    <details class="detailHijo">
+                        <summary>Gestion de Categorias de Servicio</summary>
+                        <div th:if="${puedeCrearUsuario}">
+                            <a th:href="@{/nuevaCategoriaServicio}">Agregar Categoria de Servicio</a>
+                            <a th:href="@{/listadoCategoriaServicio}">Listado de Categoria</a>
+                        </div>
+                    </details>
+                    <details class="detailHijo">
+                        <summary>Gestion de Servicio</summary>
+                        <div th:if="${puedeCrearUsuario}">
+                            <a th:href="@{/nuevoServicio}">Agregar Servicio</a>
+                            <a th:href="@{/listadoServicio}">Listado de Servicio</a>
+                        </div>
+                    </details>
+                </details>
+            </div>
+
+            <a th:href="@{/logout}" class="logout"
+               onclick="return confirm('¿Desea Cerrar Sesión?')"
+               >Cerrar Sesión</a>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="main-content">
+            <h1 class="center-text">Bienvenido al sistema</h1>
+        </div>
+
+    </body>
+</html>

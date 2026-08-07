@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+        <div class="main-content"> 
+            <h2 class="center-text">Registro de nuevos Barrios</h2>
+            <div th:if="${error}" class="error-msg">
+                <p th:text="${error}"></p>
+            </div>
+            <form th:action="@{/barrio/agregado}" th:object="${barrios}" method="post">
+                <input type="hidden" th:field="*{idBarrio}" />
+                <label>Nombre del Barrio</label>
+                <input type="text" th:field="*{nombreBarrio}" required>
+                <br>
+                <label>Ciudades</label>
+                  <select name = "ciudad">
+                        <option value="">-- Seleccione --</option>
+                        <option th:each="c : ${ciudades}"
+                                th:value="${c.idCiudad}"
+                                th:text="${c.nombreCiudad}">
+                        </option>
+                    </select>
+                <br>
+                <button type="submit" onclick="return confirm('¿Desea Guardar el Barrio?')">Guardar</button>
+            </form>
+        </div>
+    </body>
+</html>

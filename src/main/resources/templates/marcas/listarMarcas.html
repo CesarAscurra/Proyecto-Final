@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Ciudades</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+    
+     <div th:replace="fragments/sidebar :: sidebar"></div>
+     
+     <div class="main-content"> 
+    
+    <h2>Listado de Marcas</h2>
+    
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Marca</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="m : ${marca}">
+                <td th:text="${m.idMarcas}"></td>
+                <td th:text="${m.descriMarcas}"></td>
+                <td>
+                    <a th:href="@{/{id}/editarMarca(id=${m.idMarcas})}">
+                        Editar Marca
+                    </a>
+                    <a th:href="@{/{id}/eliminarMarca(id=${m.idMarcas})}" onclick="return confirm('¿Estás seguro de eliminar esta Marca?')">
+                        Eliminar Marca
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+     </div>
+</body>
+</html>

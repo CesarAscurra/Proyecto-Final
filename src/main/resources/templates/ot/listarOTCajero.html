@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Listado de OTs - Cajero</title>
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <div class="main-content">     
+
+            <h2>Órdenes de Trabajo - Cajero</h2>
+
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>ID OT</th>
+                        <th>Cliente</th>
+                        <th>Fecha Registro</th>
+                        <th>Estado</th>
+                        <th>Total</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="ot : ${ots}">
+                        <td th:text="${ot.idOt}"></td>
+                        <td th:text="${ot.user.usuario}"></td>
+                        <td th:text="${ot.fechaRegistro}"></td>
+                        <td th:text="${ot.estadosServicio.estadosDescri}"></td>
+                        <td th:text="${ot.precioTotal}"></td>
+                        <td>
+                            <!-- Botón editar lleva al formulario cajero -->
+                            <a th:href="@{/ot/editar/{id}(id=${ot.idOt})}">Editar</a>
+                            <a th:href="@{/ot/detalleCerrada/{id}(id=${ot.idOt})}">Ver detalle</a>
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </body>
+</html>

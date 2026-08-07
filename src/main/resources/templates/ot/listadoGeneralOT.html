@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <div class="main-content"> 
+
+            <div th:if="${error}" style="color:red; font-weight:bold;">
+                <p th:text="${error}"></p>
+            </div>
+
+
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>ID:</th>
+                        <th>Fecha Registro:</th>
+                        <th>Documento Cliente:</th>
+                        <th>Cliente:</th>
+                        <th>Observacion:</th>
+                        <th>Precio Total:</th>
+                        <th>Prioridad:</th>
+                        <th>Tecnico Asignado:</th>
+                        <th>Estado:</th>
+                    </tr>   
+                </thead>
+                <tbody>
+                    <tr th:each="o : ${ot}">
+                        <td th:text="${o.idOt}"></td>
+                        <td th:text="${o.fechaRegistro}"></td>
+                        <td th:text="${o.equipo.persona.documento}"></td>
+                        <td th:text="${o.equipo.persona.nombre + ' ' + o.equipo.persona.apellido}"></td>
+                        <td th:text="${o.equipo.observacion}"></td>
+                        <td th:text="${o.precioTotal}"></td>
+                        <td th:text="${o.prioridad.prioridad}"></td>
+                        <td th:text="${o.user != null ? o.user.usuario : 'Sin técnico'}"></td>
+                        <td th:text="${o.estadosServicio.estadosDescri}"></td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </body>
+</html>

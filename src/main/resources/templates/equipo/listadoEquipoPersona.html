@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Equipos de la Persona</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <div class="main-content"> 
+            
+            <h3>Equipos de [[${persona.nombre}]] [[${persona.apellido}]]</h3>
+            <p>Documento: <span th:text="${persona.documento}"></span></p>
+
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Tipo equipo</th>
+                        <th>Modelo</th>
+                        <th>Serie</th>
+                        <th th:if="${puedeCrearOT}">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="equi : ${equipo}">
+                        <td th:text="${equi.catEquipo.descrip}"></td>
+                        <td th:text="${equi.modelo}"></td>
+                        <td th:text="${equi.serie}"></td>
+                        <td>
+                            <a th:if="${puedeCrearOT}" 
+                               th:href="@{/ot/nuevo/{id}(id=${equi.idEquipo})}">
+                                Crear OT
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </body>
+</html>
+

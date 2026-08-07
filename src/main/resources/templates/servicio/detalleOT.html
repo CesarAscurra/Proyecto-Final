@@ -1,0 +1,28 @@
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Orden de Servicio</th>
+                    <th>Documento cliente</th>
+                    <th>Equipo</th>
+                    <th>Servicio</th>
+                    <th>Precio</th>
+                    <th>Fecha de ingreso</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="o : ${ot}">
+                    <td th:text="${o.idOt}"></td>
+                </tr>
+            </tbody>
+        </table>
+        <a th:href="@{/inicio}">Volver al menú principal</a>
+    </body>
+</html>

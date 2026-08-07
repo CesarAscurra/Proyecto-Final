@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <div class="main-content">
+
+            <form th:object="${ot}" method="post">
+
+                <input type="hidden" th:field="*{idOt}"/>
+
+                <!-- SELECT SERVICIO -->
+                <select name="idServicio">
+                    <option th:each="s : ${listaServicios}"
+                            th:value="${s.idServicio}"
+                            th:text="${s.nombreServ}">
+                    </option>
+                </select>
+
+                <button formaction="/ot/agregar-servicio" type="submit">
+                    Agregar Servicio
+                </button>
+
+                <hr>
+
+                <!-- LISTADO DE SERVICIOS AGREGADOS -->
+                <table>
+                    <tr th:each="d, i : *{detalles}">
+                        <td th:text="${d.servicio.nombreServ}"></td>
+                        <td th:text="${d.precio}"></td>
+                        <td>
+                            <button type="submit"
+                                    formaction="/ot/quitar-servicio"
+                                    name="index"
+                                    th:value="${i.index}">
+                                Quitar
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+
+                <hr>
+
+                <button formaction="/ot/guardar" type="submit">
+                    Guardar OT
+                </button>
+
+            </form>
+        </div>
+    </body>
+</html>

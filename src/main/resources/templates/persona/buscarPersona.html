@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <div class="main-content">
+            <h2 class="center-text">Registro de equipos a reparar</h2>
+            <form th:action="@{/persona/buscar}" method="get">
+                <Label>Buscar Cliente</label>
+                <input type="text" name="dato" placeholder="Nombre / Apellido / Documento / Telefono" required>
+                <button type="submit">buscar</button>
+            </form>
+
+            <div th:if="${persona != null}">
+                <h3>Resultado</h3>
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Documento</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="perso : ${persona}">
+                            <td th:text="${perso.documento}"></td>
+                            <td th:text="${perso.nombre}"></td>
+                            <td th:text="${perso.apellido}"></td>
+                            <td>
+                                <a th:href="@{/agregar/equipo/{id}(id=${perso.idPersona})}">
+                                    ➕ Agregar Equipo 
+                                </a>
+
+                                <span th:if="${perso.tieneEquipos}">
+                                    <a th:href="@{/listarEquipoPersona/{id}(id=${perso.idPersona})}">
+                                        📋 Ya tiene un equipo vinculado
+                                    </a>
+                                </span>
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div th:if="${sinResultado}">
+                <p>No se encontraron personas.</p>
+                <a th:href="@{/agregarPersona}">➕ Registrar nueva persona</a>
+            </div>
+        </div>
+    </body>
+</html>

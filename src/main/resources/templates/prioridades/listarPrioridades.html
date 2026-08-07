@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Ciudades</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+    
+     <div th:replace="fragments/sidebar :: sidebar"></div>
+     
+     <div class="main-content"> 
+    
+    <h2>Listado de prioridades</h2>
+    
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Prioridad</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${prioridades}">
+                <td th:text="${p.idPrioridad}"></td>
+                <td th:text="${p.prioridad}"></td>
+                <td>
+                    <a th:href="@{/{id}/editarPrioridad(id=${p.idPrioridad})}">
+                        Editar Prioridad
+                    </a>
+                    <a th:href="@{/{id}/eliminarPrioridad(id=${p.idPrioridad})}" onclick="return confirm('¿Estás seguro de eliminar esta Prioridad?')">
+                        Eliminar Prioridad
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+     </div>
+</body>
+</html>

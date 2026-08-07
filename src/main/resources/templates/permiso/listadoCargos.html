@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Cargos</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+    
+     <div th:replace="fragments/sidebar :: sidebar"></div>
+     
+     <div class="main-content"> 
+    
+    <h2>Listado de Cargos</h2>
+    
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cargo : ${cargos}">
+                <td th:text="${cargo.idCargo}"></td>
+                <td th:text="${cargo.descriCargo}"></td>
+                <td>
+                    <a th:href="@{/{id}/permisos(id=${cargo.idCargo})}">
+                        Editar permisos
+                    </a>
+                    <a th:href="@{/{id}/eliminarPermisos(id=${cargo.idCargo})}" onclick="return confirm('¿Estás seguro de eliminar este permiso? Todos los procesos relacionados al mismo pueden verse afectados')">
+                        Eliminar permisos
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+     </div>
+</body>
+</html>

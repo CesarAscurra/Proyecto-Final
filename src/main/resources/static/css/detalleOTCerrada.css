@@ -1,0 +1,76 @@
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #fdfdfd;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-family: "Segoe UI", sans-serif;
+}
+
+.titulo {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    border-left: 4px solid #3498db;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.tabla th, .tabla td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.tabla th {
+    background-color: #3498db;
+    color: white;
+}
+
+.observaciones {
+    list-style: none;
+    padding: 0;
+}
+
+.observaciones li {
+    background: #eef2f7;
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.observaciones .fecha {
+    font-weight: bold;
+    color: #555;
+}
+
+.observaciones .usuario {
+    color: #2c3e50;
+    font-style: italic;
+}
+
+.boton-volver {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #3498db;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.boton-volver:hover {
+    background: #2980b9;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Ciudades</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+    
+     <div th:replace="fragments/sidebar :: sidebar"></div>
+     
+     <div class="main-content"> 
+    
+    <h2>Detalle de Stock</h2>
+    
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Insumo</th>
+                <th>Detalle</th>
+                <th>Stock disponible</th>
+                <th>Precio Unitario</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="i : ${insumos}">
+                <td th:text="${i.idInsumo}"></td>
+                <td th:text="${i.nombre}"></td>
+                <td th:text="${i.descripcion}"></td>
+                <td th:text="${i.stock}"></td>
+                <td th:text="${i.precioUnitario}"></td>
+                <td>
+                    <a th:href="@{/{id}/editarInsumos(id=${i.idInsumo})}">
+                        Editar Insumo
+                    </a>
+                    <a th:href="@{/{id}/eliminarInsumo(id=${i.idInsumo})}" onclick="return confirm('¿Estás seguro de eliminar este Insumo?')">
+                        Eliminar Insumo
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+     </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/menu.css}">
+    </head>
+    <body>
+
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <div class="main-content"> 
+            <h2 class="center-text">Registro de equipos a reparar</h2>
+            <form th:action="@{/equipo/agregado}" th:object="${equipo}" method="post">
+                <input type="hidden" th:field="*{persona.idPersona}">
+                <label>Categoria</label>
+                <select th:field="*{catEquipo}">
+                    <option value=""selected>--Seleccione--</option>
+                    <option th:each="c : ${catEquipo}"
+                            th:value="${c.idCatEquipo}"
+                            th:text="${c.descrip}">
+                    </option>
+                </select>
+                <br>
+                <label>Marca</label>
+                <select th:field="*{marcas}">
+                    <option value="" >--Seleccione--</option>
+                    <option th:each="m : ${marcas}"
+                            th:value="${m.idMarcas}"
+                            th:text="${m.descriMarcas}">
+                    </option>
+                </select>
+                <br>
+                <label>Ram:</label>
+                <input type="text" th:field="*{ram}" required>
+                <br>
+                <label>Disco:</label>
+                <input type="text" th:field="*{disco}" required>
+                <br>
+                <label>GPU:</label>
+                <input type="text" th:field="*{grafica}" required>
+                <br>
+                <label>Placa Madre:</label>
+                <input type="text" th:field="*{placa}" required>
+                <br>
+                <label>Procesador:</label>
+                <input type="text" th:field="*{procesador}" required>
+                <br>
+                <label>Modelo:</label>
+                <input type="text" th:field="*{modelo}" required>
+                <br>
+                <label>Serie:</label>
+                <input type="text" th:field="*{serie}" required>
+                <br>
+                <label>Sistema Operativo:</label>
+                <input type="text" th:field="*{sistemaOperativo}" required>
+                <br>
+                <label>Observacion:</label>
+                <input type="text" th:field="*{observacion}" required>
+
+                <button type="submit">Guardar</button>
+            </form>
+        </div>
+    </body>
+</html>

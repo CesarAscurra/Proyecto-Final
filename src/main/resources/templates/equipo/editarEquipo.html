@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Equipo</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+
+<div th:replace="fragments/sidebar :: sidebar"></div>
+
+<div class="main-content"> 
+    <h2 class="center-text">Editar equipo</h2>
+
+    <form th:action="@{/equipo/editar}" th:object="${equipo}" method="post">
+        <!-- Mantener el ID del equipo -->
+        <input type="hidden" th:field="*{idEquipo}" />
+        <!-- Mantener la relación con persona -->
+        <input type="hidden" th:field="*{persona.idPersona}" />
+
+        <label>Categoria</label>
+        <select th:field="*{catEquipo}">
+            <option value="">--Seleccione--</option>
+            <option th:each="c : ${catEquipo}"
+                    th:value="${c.idCatEquipo}"
+                    th:text="${c.descrip}">
+            </option>
+        </select>
+        <br>
+
+        <label>Marca</label>
+        <select th:field="*{marcas}">
+            <option value="">--Seleccione--</option>
+            <option th:each="m : ${marcas}"
+                    th:value="${m.idMarcas}"
+                    th:text="${m.descriMarcas}">
+            </option>
+        </select>
+        <br>
+
+        <label>Ram:</label>
+        <input type="text" th:field="*{ram}" required>
+        <br>
+
+        <label>Disco:</label>
+        <input type="text" th:field="*{disco}" required>
+        <br>
+
+        <label>GPU:</label>
+        <input type="text" th:field="*{grafica}" required>
+        <br>
+
+        <label>Placa Madre:</label>
+        <input type="text" th:field="*{placa}" required>
+        <br>
+
+        <label>Procesador:</label>
+        <input type="text" th:field="*{procesador}" required>
+        <br>
+
+        <label>Modelo:</label>
+        <input type="text" th:field="*{modelo}" required>
+        <br>
+
+        <label>Serie:</label>
+        <input type="text" th:field="*{serie}" required>
+        <br>
+
+        <label>Sistema Operativo:</label>
+        <input type="text" th:field="*{sistemaOperativo}" required>
+        <br>
+
+        <label>Observacion:</label>
+        <input type="text" th:field="*{observacion}" required>
+        <br>
+
+        <button type="submit">Guardar cambios</button>
+    </form>
+</div>
+
+</body>
+</html>
